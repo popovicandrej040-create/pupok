@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>мої роботи</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4f4f4;
+        margin:0;
+        padding:20px;
+    }
+
+    h1{
+        text-align:center;
+        color:#333;
+    }
+
+    .container{
+        display:grid;
+        grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+        gap:20px;
+    }
+
+    .card{
+        background:white;
+        padding:15px;
+        border-radius:10px;
+        box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    button{
+        margin-top:10px;
+        padding:10px;
+        border:none;
+        background:#007bff;
+        color:white;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#0056b3;
+    }
+
+    input{
+        width:100%;
+        padding:8px;
+        margin-top:5px;
+    }
+
+    .result{
+        margin-top:10px;
+        font-weight:bold;
+        color:green;
+        white-space: pre-line;
+    }
+</style>
+</head>
+<body>
+
+<h1>Випускна робота Поповича Андрія</h1>
+
+<div class="container">
+
+<!-- 1 -->
+<div class="card">
+<h3>1. Площа та периметр прямокутника</h3>
+<input type="number" id="a1" placeholder="Сторона a">
+<input type="number" id="b1" placeholder="Сторона b">
+<button onclick="rect()">Обчислити</button>
+<div class="result" id="r1"></div>
+</div>
+
+<!-- 2 -->
+<div class="card">
+<h3>2. яка людина перше побувала у космосі</h3>
+<button onclick="space()">Показати</button>
+<div class="result" id="r2"></div>
+</div>
+
+<!-- 3 -->
+<div class="card">
+<h3>3. Вгадати героя(підзказка головний ворог джокера)</h3>
+<input type="text" id="hero">
+<button onclick="guessHero()">Перевірити</button>
+<div class="result" id="r3"></div>
+</div>
+
+<!-- 4 -->
+<div class="card">
+<h3>4. Банкомат</h3>
+<input type="number" id="money" placeholder="Сума">
+<button onclick="atm()">Зняти</button>
+<div class="result" id="r4"></div>
+</div>
+
+<!-- 5 -->
+<div class="card">
+<h3>5. Пропуск за віком</h3>
+<input type="number" id="age">
+<button onclick="checkAge()">Перевірити</button>
+<div class="result" id="r5"></div>
+</div>
+
+<!-- 6 -->
+<div class="card">
+<h3>6. Оцінки</h3>
+<input type="number" id="mark">
+<button onclick="marks()">Оцінити</button>
+<div class="result" id="r6"></div>
+</div>
+
+<!-- 7 -->
+<div class="card">
+<h3>7. Пори року</h3>
+<input type="number" id="month" placeholder="Номер місяця">
+<button onclick="season()">Показати</button>
+<div class="result" id="r7"></div>
+</div>
+
+<!-- 8 -->
+<div class="card">
+<h3>8. Слава Україні</h3>
+<button onclick="glory()">Привітання</button>
+<div class="result" id="r8"></div>
+</div>
+
+<!-- 9 -->
+<div class="card">
+<h3>9. Emoji</h3>
+<input type="number" id="emoji">
+<button onclick="emojiCode()">Показати</button>
+<div class="result" id="r9"></div>
+</div>
+
+<!-- 10 -->
+<div class="card">
+<h3>10. Сума чисел</h3>
+<input type="text" id="nums" placeholder="1 2 3">
+<button onclick="sumNums()">Обчислити</button>
+<div class="result" id="r10"></div>
+</div>
+
+<!-- 11 -->
+<div class="card">
+<h3>11. Степінь числа</h3>
+<input type="number" id="pow1" placeholder="Число">
+<input type="number" id="pow2" placeholder="Степінь">
+<button onclick="power()">Обчислити</button>
+<div class="result" id="r11"></div>
+</div>
+
+<!-- 12 -->
+<div class="card">
+<h3>12. Факторіал</h3>
+<input type="number" id="fact">
+<button onclick="factorial()">Обчислити</button>
+<div class="result" id="r12"></div>
+</div>
+
+<!-- 13 -->
+<div class="card">
+<h3>13. Таблиця множення</h3>
+<input type="number" id="multi">
+<button onclick="table()">Показати</button>
+<div class="result" id="r13"></div>
+</div>
+
+<!-- 14 -->
+<div class="card">
+<h3>14. Сходинки</h3>
+<input type="text" id="symbol">
+<button onclick="stairs()">Створити</button>
+<div class="result" id="r14"></div>
+</div>
+
+<!-- 15 -->
+<div class="card">
+<h3>15. Вгадай число(не більш десяти)</h3>
+<input type="number" id="guess">
+<button onclick="guessNumber()">Вгадати</button>
+<div class="result" id="r15"></div>
+</div>
+
+<!-- 16 -->
+<div class="card">
+<h3>16. Числа в діапазоні</h3>
+<input type="number" id="from">
+<input type="number" id="to">
+<button onclick="rangeNums()">Показати</button>
+<div class="result" id="r16"></div>
+</div>
+
+<!-- 17 -->
+<div class="card">
+<h3>17. Сума чисел в діапазоні</h3>
+<input type="number" id="f1">
+<input type="number" id="t1">
+<button onclick="rangeSum()">Обчислити</button>
+<div class="result" id="r17"></div>
+</div>
+
+<!-- 18 -->
+<div class="card">
+<h3>18. Знайти спам</h3>
+<input type="text" id="spam">
+<button onclick="findSpam()">Перевірити</button>
+<div class="result" id="r18"></div>
+</div>
+
+<!-- 19 -->
+<div class="card">
+<h3>19. Пошук підрядка</h3>
+<input type="text" id="text">
+<input type="text" id="sub">
+<button onclick="substringFind()">Знайти</button>
+<div class="result" id="r19"></div>
+</div>
+
+<!-- 20 -->
+<div class="card">
+<h3>20. Аналіз числа</h3>
+<input type="number" id="num20">
+<button onclick="analyze()">Аналіз</button>
+<div class="result" id="r20"></div>
+</div>
+
+<!-- 21 -->
+<div class="card">
+<h3>21. Компліменти</h3>
+<button onclick="compliment()">Отримати</button>
+<div class="result" id="r21"></div>
+</div>
+
+<!-- 22 -->
+<div class="card">
+<h3>22. Номер букви</h3>
+<input type="text" id="letter">
+<button onclick="letterPos()">Знайти</button>
+<div class="result" id="r22"></div>
+</div>
+
+<!-- 23 -->
+<div class="card">
+<h3>23. Квадратне рівняння</h3>
+<input type="number" id="qa" placeholder="a">
+<input type="number" id="qb" placeholder="b">
+<input type="number" id="qc" placeholder="c">
+<button onclick="quadratic()">Розв'язати</button>
+<div class="result" id="r23"></div>
+</div>
+
+</div>
+
+<script>
+
+//1
+function rect(){
+    let a=+document.getElementById("a1").value;
+    let b=+document.getElementById("b1").value;
+
+    let s=a*b;
+    let p=2*(a+b);
+
+    document.getElementById("r1").innerHTML=
+    `Площа: ${s}<br>Периметр: ${p}`;
+}
+
+//2
+function space(){
+    document.getElementById("r2").innerHTML=
+    "Юрій Гагарин.";
+}
+
+//3
+function guessHero(){
+    let hero=document.getElementById("hero").value.toLowerCase();
+
+    if(hero==="бетмен"){
+        r3.innerHTML="Правильно!";
+    }else{
+        r3.innerHTML="Неправильно!";
+    }
+}
+
+//4
+function atm(){
+    let money=+document.getElementById("money").value;
+
+    if(money<=10000){
+        r4.innerHTML="Гроші видані";
+    }else{
+        r4.innerHTML="Недостатньо коштів";
+    }
+}
+
+//5
+function checkAge(){
+    let age=+document.getElementById("age").value;
+
+    if(age>=18){
+        r5.innerHTML="Доступ дозволено";
+    }else{
+        r5.innerHTML="Доступ заборонено";
+    }
+}
+
+//6
+function marks(){
+    let m=+document.getElementById("mark").value;
+
+    if(m>=10){
+        r6.innerHTML="Відмінно";
+    }else if(m>=7){
+        r6.innerHTML="Добре";
+    }else{
+        r6.innerHTML="Погано";
+    }
+}
+
+//7
+function season(){
+    let m=+document.getElementById("month").value;
+
+    if(m==12||m<=2){
+        r7.innerHTML="Зима";
+    }else if(m<=5){
+        r7.innerHTML="Весна";
+    }else if(m<=8){
+        r7.innerHTML="Літо";
+    }else{
+        r7.innerHTML="Осінь";
+    }
+}
+
+//8
+function glory(){
+    r8.innerHTML="Слава Україні! Героям слава!";
+}
+
+//9
+function emojiCode(){
+    let code=+document.getElementById("emoji").value;
+    r9.innerHTML=String.fromCodePoint(code);
+}
+
+//10
+function sumNums(){
+    let arr=document.getElementById("nums").value.split(" ");
+    let sum=0;
+
+    for(let i of arr){
+        sum+=+i;
+    }
+
+    r10.innerHTML="Сума: "+sum;
+}
+
+//11
+function power(){
+    let a=+pow1.value;
+    let b=+pow2.value;
+
+    r11.innerHTML=Math.pow(a,b);
+}
+
+//12
+function factorial(){
+    let n=+fact.value;
+    let f=1;
+
+    for(let i=1;i<=n;i++){
+        f*=i;
+    }
+
+    r12.innerHTML=f;
+}
+
+//13
+function table(){
+    let n=+multi.value;
+    let text="";
+
+    for(let i=1;i<=10;i++){
+        text+=`${n} x ${i} = ${n*i}\n`;
+    }
+
+    r13.innerHTML=text;
+}
+
+//14
+function stairs(){
+    let s=symbol.value;
+    let text="";
+
+    for(let i=1;i<=5;i++){
+        text+=s.repeat(i)+"\n";
+    }
+
+    r14.innerHTML=text;
+}
+
+//15
+function guessNumber(){
+    let num=7;
+    let g=+guess.value;
+
+    if(g===num){
+        r15.innerHTML="Ви вгадали!";
+    }else{
+        r15.innerHTML="Не вгадали";
+    }
+}
+
+//16
+function rangeNums(){
+    let a=+from.value;
+    let b=+to.value;
+    let text="";
+
+    for(let i=a;i<=b;i++){
+        text+=i+" ";
+    }
+
+    r16.innerHTML=text;
+}
+
+//17
+function rangeSum(){
+    let a=+f1.value;
+    let b=+t1.value;
+    let sum=0;
+
+    for(let i=a;i<=b;i++){
+        sum+=i;
+    }
+
+    r17.innerHTML="Сума: "+sum;
+}
+
+//18
+function findSpam(){
+    let text=spam.value.toLowerCase();
+
+    if(text.includes("spam") || text.includes("sale")){
+        r18.innerHTML="Спам знайдено";
+    }else{
+        r18.innerHTML="Спаму немає";
+    }
+}
+
+//19
+function substringFind(){
+    let t=text.value;
+    let s=sub.value;
+
+    if(t.includes(s)){
+        r19.innerHTML="Підрядок знайдено";
+    }else{
+        r19.innerHTML="Не знайдено";
+    }
+}
+
+//20
+function analyze(){
+    let n=num20.value;
+    let digits=n.length;
+    let even=0;
+    let odd=0;
+    let sum=0;
+
+    for(let i of n){
+        sum+=+i;
+
+        if(i%2==0){
+            even++;
+        }else{
+            odd++;
+        }
+    }
+
+    r20.innerHTML=
+    `Цифр: ${digits}
+Парних: ${even}
+Непарних: ${odd}
+Сума цифр: ${sum}`;
+}
+
+//21
+function compliment(){
+    let arr=[
+        "Ти чудова людина!",
+        "Ти дуже розумний!",
+        "У тебе все вийде!"
+    ];
+
+    let random=Math.floor(Math.random()*arr.length);
+
+    r21.innerHTML=arr[random];
+}
+
+//22
+function letterPos(){
+    let abc="абвгґдеєжзиіїйклмнопрстуфхцчшщьюя";
+    let l=letter.value.toLowerCase();
+
+    r22.innerHTML=
+    "Номер: "+(abc.indexOf(l)+1);
+}
+
+//23
+function quadratic(){
+    let a=+qa.value;
+    let b=+qb.value;
+    let c=+qc.value;
+
+    let d=b*b-4*a*c;
+
+    if(d<0){
+        r23.innerHTML="Коренів немає";
+        return;
+    }
+
+    let x1=(-b+Math.sqrt(d))/(2*a);
+    let x2=(-b-Math.sqrt(d))/(2*a);
+
+    r23.innerHTML=`x1=${x1}<br>x2=${x2}`;
+}
+
+</script>
+
+</body>
+</html>
